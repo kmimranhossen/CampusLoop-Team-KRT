@@ -1,14 +1,19 @@
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from database import test_db_connection
+from products import router as products_router
 from auth import router as auth_router
+from messages import router as messages_router
 
 app = FastAPI(
-    title="CampusLoop Authentication API",
-    description="CampusLoop Login and Registration API",
+    title="CampusLoop API",
+    description="Student Reuse & Creative Marketplace API",
     version="0.1.0"
 )
 
+# CORS Configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -22,13 +27,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Register Routers
+app.include_router(products_router)
 app.include_router(auth_router)
+app.include_router(messages_router)
 
 
 @app.get("/")
 def root():
     return {
-        "message": "Welcome to CampusLoop Authentication API",
+        "message": "Welcome to CampusLoop API",
         "status": "running"
     }
 
@@ -37,5 +45,5 @@ def root():
 def health():
     return {
         "status": "healthy",
-        "service": "campusloop-auth-api"
+        "service": "campusloop-api"
     }
