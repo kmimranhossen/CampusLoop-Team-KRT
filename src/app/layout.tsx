@@ -2,7 +2,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import "./register/global.css";
 
 export const metadata: Metadata = {
   title: "CampusLoop — Give good things another go",
